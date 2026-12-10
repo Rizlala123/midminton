@@ -17,12 +17,22 @@ def model_defaults():
     settings = Path(__file__).resolve().parents[2] / "models" / "local" / "defaults.json"
     try:
         defaults = json.loads(settings.read_text(encoding="utf-8-sig"))
-    except (OSError, ValueError):
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError) as error:
+        print(f"Could not load model defaults: {error}", file=sys.stderr)
         return {}
     if not isinstance(defaults, dict):
+        print("Model defaults must be a JSON object.", file=sys.stderr)
         return {}
-    return {key: value for key in ("people", "shuttle")
-            if isinstance(value := defaults.get(key), str) and Path(value).is_file()}
+    models = {}
+    for key in ("people", "shuttle"):
+        value = defaults.get(key)
+        if isinstance(value, str) and Path(value).is_file():
+            models[key] = value
+        elif value is not None:
+            print(f"Configured {key} model manifest is unavailable.", file=sys.stderr)
+    return models
 
 
 def view(project):

@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import subprocess
 import queue
+import sys
 import threading
 
 
@@ -22,8 +23,11 @@ def probe(path):
     if not path.is_file():
         raise ValueError("Choose a video file")
     result = subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)],
-                            capture_output=True, text=True, timeout=60, check=True,
+                            capture_output=True, text=True, timeout=60,
                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if result.stderr.strip():
+        print(f"ffprobe: {result.stderr[-8192:].strip()}", file=sys.stderr)
+    result.check_returncode()
     data = json.loads(result.stdout)
     stream = next((s for s in data["streams"] if s["codec_type"] == "video"), None)
     if not stream:
@@ -53,10 +57,17 @@ def video_filters(media, max_width, max_height):
     return filters
 
 
+def diagnostic_tail(path, limit):
+    with path.open("rb") as stream:
+        stream.seek(max(0, path.stat().st_size-limit))
+        return stream.read(limit).decode("utf-8", errors="replace").strip()
+
+
 def run_ffmpeg(arguments, cancel, progress, duration, log_path):
     log_path = Path(log_path)
     with log_path.open("wb") as log:
-        process = subprocess.Popen(["ffmpeg", "-hide_banner", "-nostdin", "-y", "-progress", "pipe:1", "-nostats", *arguments],
+        process = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "warning", "-nostdin", "-y",
+                                    "-progress", "pipe:1", "-nostats", *arguments],
                                    stdout=subprocess.PIPE, stderr=log, text=True,
                                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         try:
@@ -79,10 +90,7 @@ def run_ffmpeg(arguments, cancel, progress, duration, log_path):
                 if line.startswith("out_time_us="):
                     progress(min(1.0, max(0, int(line.split("=", 1)[1])) / 1e6 / max(duration, 1)))
             if process.wait() != 0:
-                with log_path.open("rb") as failed_log:
-                    failed_log.seek(max(0, log_path.stat().st_size-2000))
-                    detail = failed_log.read(2000).decode("utf-8", errors="replace")
-                raise RuntimeError(f"FFmpeg failed: {detail}")
+                raise RuntimeError(f"FFmpeg failed: {diagnostic_tail(log_path, 2000)}")
         finally:
             if process.poll() is None:
                 process.terminate()
@@ -91,6 +99,13 @@ def run_ffmpeg(arguments, cancel, progress, duration, log_path):
                 except subprocess.TimeoutExpired:
                     process.kill()
                     process.wait()
+            # Preserve the project log and also forward warnings from successful jobs.
+            try:
+                detail = diagnostic_tail(log_path, 32768)
+                if detail:
+                    print(f"FFmpeg ({log_path.stem}):\n{detail}", file=sys.stderr)
+            except OSError as error:
+                print(f"Could not read FFmpeg diagnostics: {error}", file=sys.stderr)
 
 
 def make_proxy(doc, directory, cancel, progress):

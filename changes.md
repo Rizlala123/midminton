@@ -109,3 +109,19 @@
 **Understanding:** Publish the tracker and changelog together. Review the complete file contents, including older changelog entries, for personal identifiers and machine-specific data.
 
 **Changes made:** Replaced personal names, account and video identifiers, and absolute local paths in `changes.md` with generic references. Reviewed the tracker and kept its existing redacted examples. The publication includes only these two documentation files.
+
+## 2026-12-10 18:36 IST (UTC+05:30)
+
+**User request:** Find out how application errors are currently handled and add a timestamped log that can be located and shared, including minor errors. Leave the MP4 upload error to the separate troubleshooting task.
+
+**Understanding:** Keep a local runtime log separate from the setup transcript. Correlate desktop actions and Python diagnostics with operation IDs. Provide a shareable copy that filters common local paths and credentials while retaining the private original.
+
+**Changes made:** Added `src-tauri/src/app_log.rs` and its Cargo dependencies for timestamped records, size-based rotation, support-log redaction and a focused redaction test. Updated the Rust desktop shell, TypeScript interface, Python worker and media helpers to record command failures, worker stderr, warnings, UI issues and media diagnostics. Added Open logs and Create support log controls, README instructions and target-PC acceptance cases. Reviewed the changed call paths and Git diff whitespace. No app run, build or tests were performed here. Left the separate upload investigation and its tracker edits intact.
+
+## 2026-12-10 18:38 IST (UTC+05:30)
+
+**User request:** Commit and push only the application logging changes to phase1 so they can be tested on the other PC. Do not run the app or tests on this PC.
+
+**Understanding:** Publish the logging implementation, instructions and test artifacts. Keep pending upload troubleshooting edits outside the commit.
+
+**Changes made:** Prepared the logging files, README, dated acceptance cases and logging-related changelog entries for publication on phase1. Checked the staged diff for whitespace issues. App, builds and tests were not run.

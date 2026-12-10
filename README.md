@@ -25,6 +25,14 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Launch
 
 Setup prepares YOLOX-tiny for player detection and TrackNetV3 for shuttle tracking. Both appear as defaults in the match setup. For existing manifests, Google Drive download recovery, and committing the redacted setup log, see the [target-PC setup guide](testing/2026-11-12_13-15-49_IST/requirements.md#one-script-setup).
 
+## Application logs
+
+Click **Open logs** beneath the progress bar. On Windows, the active log is `%LOCALAPPDATA%\local.midminton.studio\logs\midminton.log`. It records UTC timestamps, the app session, and the action that produced each message. The app normally rotates the file at 2 MiB and keeps three archives. Records include UI errors, validation messages, failed worker starts, Python tracebacks, and FFmpeg/ffprobe diagnostics.
+
+To send diagnostics, click **Create support log** and open `midminton-support.jsonl` in the same folder. It includes the active log and retained archives. The copy removes lines containing common local paths and recognizable credentials. Review it before attaching it in chat or committing it. The original log may contain filenames and paths. The setup transcript under `setup-logs` remains separate.
+
+If compilation or the launcher fails before the desktop starts, capture the terminal output. Application logging starts when the Rust desktop shell initializes.
+
 ## Read next
 
 - [Architecture, functionality and actual limitations](documentation/05_desktop_architecture.md)

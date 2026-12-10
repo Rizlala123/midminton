@@ -87,6 +87,18 @@ For a 30-60 second excerpt, manually label actual roster IDs, visible shuttle ce
 
 Automatic winner inference is experimental and opt-in. Even with corroboration it can confuse shuttle pickup/lets/rest with a terminal event. Do not certify automatic mode by testing only rallies on which the model already succeeded. Keep a held-out clip that was not used to tune thresholds.
 
+## Application log checks
+
+| Case | Steps | Expected result |
+|---|---|---|
+| Minor UI error | Start the app, open a working clip, seek past the opening frame, and click **Mark court**. | The normal validation message appears and the log has a timestamped entry with source `ui`. |
+| Worker validation | Start with a fresh video project and choose **Analyse locally** before marking the court and players. | The log contains the failed `analyse` action and its Python traceback under the same operation ID. |
+| Worker launch failure | Launch the app with `MIDMINTON_PYTHON` temporarily pointing to a nonexistent executable and select a local clip. Restore the variable afterward. | The log records the `import_video` action and the interpreter launch error. |
+| Support copy | Click **Create support log**, then **Open logs**. Inspect `midminton-support.jsonl`. | The copy has timestamps, operation IDs, and redaction markers for local paths. The private `midminton.log` retains the original details. |
+| Restart | Close and reopen the app, then open the log folder again. | The active log or its archives contain both sessions with separate session IDs. |
+
+For the focused redaction test on the target PC, run `cargo test --manifest-path src-tauri/Cargo.toml support_copy_redacts_paths`.
+
 ## Metrics and performance record
 
 - Shuttle: visible-frame recall and false detections, normalized pixel error, longest missed interval; label occluded frames separately.

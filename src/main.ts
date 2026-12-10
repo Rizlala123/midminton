@@ -3,6 +3,16 @@ import {listen} from "@tauri-apps/api/event";
 import type {Anchor, Point, ProjectView} from "./types";
 import "./style.css";
 
+function reportIssue(context: string, error: unknown, warning = false) {
+  const message = error instanceof Error ? error.stack || error.message : String(error);
+  void invoke("log_ui_issue", {context, message, warning}).catch(failure => {
+    console.error("Could not write the application log", failure);
+  });
+}
+
+window.addEventListener("error", event => reportIssue("uncaught", event.error || event.message));
+window.addEventListener("unhandledrejection", event => reportIssue("rejection", event.reason));
+
 const app = document.querySelector<HTMLDivElement>("#app")!;
 app.innerHTML = `
 <header><div class="brand"><span class="mark">M</span><div><strong>MIDMINTON</strong><small>LOCAL MATCH STUDIO / PHASE 01</small></div></div>
@@ -11,7 +21,8 @@ app.innerHTML = `
 <div id="stage"><video id="video" controls preload="metadata"></video><canvas id="canvas" aria-label="Court and player marking surface"></canvas><img id="scoreboard" alt="Current match score" hidden><div id="empty"><strong>Your next match starts here.</strong><p>Select a local recording. The original stays untouched.</p></div></div>
 <p id="clock" class="muted">No video selected</p>
 <div class="toolbar"><button id="prepare" data-project>1 · Prepare video</button><button id="analyse" data-project>2 · Analyse locally</button><button id="export" data-project>3 · Export scored video</button><button id="cancel" class="danger" disabled>Cancel job</button></div>
-<section class="job" aria-live="polite"><div><strong id="job-title">Ready when you are</strong><span id="fraction"></span></div><progress id="progress" max="1" value="0"></progress><p id="status">Install the worker and local models on the testing PC before analysis.</p></section>
+<section class="job"><div aria-live="polite"><strong id="job-title">Ready when you are</strong><span id="fraction"></span></div><progress id="progress" max="1" value="0"></progress><p id="status" aria-live="polite">Install the worker and local models on the testing PC before analysis.</p>
+<div class="toolbar"><button id="open-logs" class="quiet">Open logs</button><button id="support-log" class="quiet">Create support log</button></div><p id="log-status" aria-live="polite" hidden></p></section>
 <details open><summary>Set up this match</summary><p class="muted">At the opening frame mark court corners: near-left, near-right, far-right, far-left. Draw P1/P2 = A and P3/P4 = B; singles uses P1/P3. To recover a player after occlusion, pause later and draw that same ID again, then save and rerun analysis.</p>
 <div class="toolbar"><button id="court" data-project>Mark court (4 clicks)</button><button id="roster" data-project>Suggest players</button><select id="player" aria-label="Player box to mark"><option value="">Draw player box…</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select><button id="clear-marks" data-project class="quiet">Clear marks</button></div>
 <div class="settings-grid"><label>Match type<select id="discipline"><option value="auto">Suggest / uncertain</option><option value="singles">Singles</option><option value="doubles">Doubles</option></select></label><label>First serving team<select id="server"><option>A</option><option>B</option></select></label><label>Initial serving player<select id="initial-server"><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select></label><label>Initial receiver<select id="initial-receiver"><option>P3</option><option>P4</option><option>P1</option><option>P2</option></select></label>
@@ -42,9 +53,10 @@ let marking = "";
 let drag: number[] | null = null;
 let currentSprite = "";
 
-function status(message: string, error = false) {
+function status(message: string, error = false, detail: unknown = message) {
   element("status").textContent = message;
   element("status").classList.toggle("error", error);
+  if (error) reportIssue("action", detail);
 }
 function value(id: string) { return element<HTMLInputElement>(id).value; }
 function number(id: string) {
@@ -60,7 +72,7 @@ function controls() {
 async function guarded(action: () => Promise<void>) {
   if (busy) return;
   busy = true; controls();
-  try { await action(); } catch (error) { status(String(error), true); }
+  try { await action(); } catch (error) { status(String(error), true, error); }
   finally { busy = false; controls(); }
 }
 async function request(payload: Record<string, unknown>) {
@@ -198,6 +210,33 @@ function onFrame() {
   }
 }
 video.onplay = onFrame;
+video.addEventListener("error", () => {
+  const detail = video.error;
+  if (detail && detail.code !== MediaError.MEDIA_ERR_ABORTED) {
+    reportIssue("media", "Video playback failed (code " + detail.code + "): " + detail.message);
+  }
+});
+overlay.addEventListener("error", () => reportIssue("scoreboard", "Could not load the score overlay", true));
+element<HTMLFormElement>("point-form").addEventListener("invalid", event => {
+  if (event.target instanceof HTMLInputElement) {
+    reportIssue("validation", event.target.id + ": " + event.target.validationMessage, true);
+  }
+}, true);
+
+function logStatus(message: string, error = false) {
+  const output = element("log-status");
+  output.hidden = false;
+  output.textContent = message;
+  output.classList.toggle("error", error);
+}
+element("open-logs").onclick = () => {
+  void invoke("open_log_folder").catch(error => logStatus(String(error), true));
+};
+element("support-log").onclick = () => {
+  void invoke<string>("save_support_log").then(path => {
+    logStatus("Support log saved to " + path + ". Review the copy before sharing it.");
+  }).catch(error => logStatus(String(error), true));
+};
 element("import").onclick = () => void guarded(async () => {
   const path = await invoke<string|null>("pick_file",{kind:"video"});
   if (path) { apply(await invoke<ProjectView>("open_project",{path,create:true})); status("Project created. Prepare the review video, then mark the court and roster."); }
@@ -233,7 +272,9 @@ for (const action of ["prepare","analyse","export"]) element(action).onclick = (
 element("roster").onclick = () => void guarded(async () => {
   await saveSettings(); const next = await request({action:"suggest"}); apply(next); status("Roster suggestion saved. Confirm boxes and discipline before analysis.");
 });
-element("cancel").onclick = () => void invoke("cancel").then(()=>status("Cancellation requested; waiting for a safe boundary."));
+element("cancel").onclick = () => void invoke("cancel")
+  .then(() => status("Cancellation requested; waiting for a safe boundary."))
+  .catch(error => status(String(error), true, error));
 element("use-time").onclick = () => { element<HTMLInputElement>("point-time").value=displayTime().toFixed(3); };
 element("new-point").onclick = () => { element<HTMLInputElement>("point-id").value=""; element<HTMLInputElement>("point-time").value=displayTime().toFixed(3); };
 element<HTMLFormElement>("point-form").onsubmit = event => { event.preventDefault(); void guarded(async () => {
@@ -254,5 +295,5 @@ void listen<{type:string;stage?:string;fraction?:number;message?:string}>("worke
     element("job-title").textContent = event.payload.stage || "Processing";
     status(event.payload.message || "Processing locally");
   }
-});
+}).catch(error => reportIssue("rejection", error));
 controls();

@@ -1,0 +1,689 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261210172159
+[redacted: local path or sensitive detail]
+[redacted: local path or sensitive detail]
+Configuration Name: 
+[redacted: local path or sensitive detail]
+[redacted: local path or sensitive detail]
+[redacted: local path or sensitive detail]
+PSVersion: 5.1.26100.9711
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9711
+BuildVersion: 10.0.26100.9711
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+git version 2.52.0.windows.1
+[skip] Git is already ready.
+v24.18.0
+11.16.0
+[skip] Node.js 22.12+ and npm is already ready.
+[install] FFmpeg and ffprobe
+Found FFmpeg [Gyan.FFmpeg] Version 9.1
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-full_build.zip
+Successfully verified installer hash
+Extracting archive...
+Successfully extracted archive
+Starting package install...
+Path environment variable modified; restart your shell to use the new value.
+Command line alias added: "ffmpeg"
+Command line alias added: "ffplay"
+Command line alias added: "ffprobe"
+Successfully installed
+ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+built with gcc 16.2.0 (Rev6, Built by MSYS2 project)
+configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-lcms2 --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-libsnappy --enable-zlib --enable-libcurl --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-sdl2 --enable-vapoursynth --enable-libaribb24 --enable-libaribcaption --enable-libdav1d --enable-libdavs2 --enable-liblcevc-dec --enable-libopenjpeg --enable-libquirc --enable-libuavs3d --enable-libxevd --enable-libzvbi --enable-libastcenc --enable-liboapv --enable-libqrencode --enable-librav1e --enable-libsvtav1 --enable-libvvenc --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxeve --enable-libxvid --enable-libaom --enable-libjxl --enable-libsvtjpegxs --enable-libvpx --enable-mediafoundation --enable-libass --enable-frei0r --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-liblensfun --enable-libopencolorio --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-vulkan --enable-libplacebo --enable-opencl --enable-libcdio --enable-openal --enable-libgme --enable-libmodplug --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libshine --enable-libtheora --enable-libtwolame --enable-libvo-amrwbenc --enable-libcodec2 --enable-libilbc --enable-libgsm --enable-liblc3 --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-ladspa --enable-libbs2b --enable-libflite --enable-libmysofa --enable-librubberband --enable-libsoxr --enable-chromaprint --enable-whisper
+libavutil      61. 19.100 / 61. 19.100
+libavcodec     63. 24.100 / 63. 24.100
+libavformat    63. 16.100 / 63. 16.100
+libavdevice    63.  5.100 / 63.  5.100
+libavfilter    12.  8.100 / 12.  8.100
+libswscale     10.  5.100 / 10.  5.100
+libswresample   7.  6.100 /  7.  6.100
+
+Exiting with exit code 0
+ffprobe version 9.1-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers
+built with gcc 16.2.0 (Rev6, Built by MSYS2 project)
+configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-lcms2 --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-libsnappy --enable-zlib --enable-libcurl --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-libbluray --enable-libcaca --enable-libdvdnav --enable-libdvdread --enable-sdl2 --enable-vapoursynth --enable-libaribb24 --enable-libaribcaption --enable-libdav1d --enable-libdavs2 --enable-liblcevc-dec --enable-libopenjpeg --enable-libquirc --enable-libuavs3d --enable-libxevd --enable-libzvbi --enable-libastcenc --enable-liboapv --enable-libqrencode --enable-librav1e --enable-libsvtav1 --enable-libvvenc --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxeve --enable-libxvid --enable-libaom --enable-libjxl --enable-libsvtjpegxs --enable-libvpx --enable-mediafoundation --enable-libass --enable-frei0r --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-liblensfun --enable-libopencolorio --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-vulkan --enable-libplacebo --enable-opencl --enable-libcdio --enable-openal --enable-libgme --enable-libmodplug --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libshine --enable-libtheora --enable-libtwolame --enable-libvo-amrwbenc --enable-libcodec2 --enable-libilbc --enable-libgsm --enable-liblc3 --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-ladspa --enable-libbs2b --enable-libflite --enable-libmysofa --enable-librubberband --enable-libsoxr --enable-chromaprint --enable-whisper
+libavutil      61. 19.100 / 61. 19.100
+libavcodec     63. 24.100 / 63. 24.100
+libavformat    63. 16.100 / 63. 16.100
+libavdevice    63.  5.100 / 63.  5.100
+libavfilter    12.  8.100 / 12.  8.100
+libswscale     10.  5.100 / 10.  5.100
+libswresample   7.  6.100 /  7.  6.100
+Encoders:
+ V..... = Video
+ A..... = Audio
+ S..... = Subtitle
+ .F.... = Frame-level multithreading
+ ..S... = Slice-level multithreading
+ ...X.. = Codec is experimental
+ ....B. = Supports draw_horiz_band
+ .....D = Supports direct rendering method 1
+ ------
+ V....D a64multi             Multicolor charset for Commodore 64 (codec a64_multi)
+ V....D a64multi5            Multicolor charset for Commodore 64, extended with 5th color (colram) (codec a64_multi5)
+ V....D alias_pix            Alias/Wavefront PIX image
+ V....D amv                  AMV Video
+ V....D apng                 APNG (Animated Portable Network Graphics) image
+ V....D apv_vulkan           Advanced Professional Video (Vulkan) (codec apv)
+ V....D liboapv              liboapv APV (codec apv)
+ V....D libastcenc           ASTC (Adaptive Scalable Texture Compression) image using astc-encoder (codec astc)
+ V....D asv1                 ASUS V1
+ V....D asv2                 ASUS V2
+ V....D libaom-av1           libaom AV1 (codec av1)
+ V....D librav1e             librav1e AV1 (codec av1)
+ V..... libsvtav1            SVT-AV1(Scalable Video Technology for AV1) encoder (codec av1)
+ V....D av1_d3d12va          D3D12VA av1 encoder (codec av1)
+ V....D av1_nvenc            NVIDIA NVENC av1 encoder (codec av1)
+ V..... av1_qsv              AV1 (Intel Quick Sync Video acceleration) (codec av1)
+ V....D av1_amf              AMD AMF AV1 encoder (codec av1)
+ V....D av1_mf               AV1 via MediaFoundation (codec av1)
+ V....D av1_vaapi            AV1 (VAAPI) (codec av1)
+ V....D av1_vulkan           AV1 (Vulkan) (codec av1)
+ V....D avrp                 Avid 1:1 10-bit RGB Packer
+ V....D libxavs2             libxavs2 AVS2-P2/IEEE1857.4 (codec avs2)
+ V..X.D avui                 Avid Meridien Uncompressed
+ VF...D bitpacked            Bitpacked
+ V....D bmp                  BMP (Windows and OS/2 bitmap)
+ VF...D cfhd                 GoPro CineForm HD
+ V....D cinepak              Cinepak
+ V....D cljr                 Cirrus Logic AccuPak
+ V.S..D vc2                  SMPTE VC-2 (codec dirac)
+ VFS..D dnxhd                VC3/DNxHD
+ V....D dpx                  DPX (Digital Picture Exchange) image
+ VFS..D dvvideo              DV (Digital Video)
+ VFS..D dxv                  Resolume DXV
+ V....D libxeve              libxeve MPEG-5 EVC (codec evc)
+ VF...D exr                  OpenEXR image
+ V.S..D ffv1                 FFmpeg video codec #1
+ V....D ffv1_vulkan          FFmpeg video codec #1 (Vulkan) (codec ffv1)
+ VF...D ffvhuff              Huffyuv FFmpeg variant
+ V....D fits                 Flexible Image Transport System
+ V....D flashsv              Flash Screen Video
+ V....D flashsv2             Flash Screen Video Version 2
+ V....D flv                  FLV / Sorenson Spark / Sorenson H.263 (Flash Video) (codec flv1)
+ V....D gif                  GIF (Graphics Interchange Format)
+ V....D h261                 H.261
+ V....D h263                 H.263 / H.263-1996
+ V.S..D h263p                H.263+ / H.263-1998 / H.263 version 2
+ V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)
+ V....D libx264rgb           libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 RGB (codec h264)
+ V....D h264_amf             AMD AMF H.264 Encoder (codec h264)
+ V....D h264_d3d12va         D3D12VA h264 encoder (codec h264)
+ V....D h264_mf              H264 via MediaFoundation (codec h264)
+ V....D h264_nvenc           NVIDIA NVENC H.264 encoder (codec h264)
+ V..... h264_qsv             H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (Intel Quick Sync Video acceleration) (codec h264)
+ V....D h264_vaapi           H.264/AVC (VAAPI) (codec h264)
+ V....D h264_vulkan          H.264/AVC (Vulkan) (codec h264)
+ V.S..D hap                  Vidvox Hap
+ VF...D hdr                  HDR (Radiance RGBE format) image
+ V....D libx265              libx265 H.265 / HEVC (codec hevc)
+ V....D hevc_amf             AMD AMF HEVC encoder (codec hevc)
+ V....D hevc_d3d12va         D3D12VA hevc encoder (codec hevc)
+ V....D hevc_mf              HEVC via MediaFoundation (codec hevc)
+ V....D hevc_nvenc           NVIDIA NVENC hevc encoder (codec hevc)
+ V..... hevc_qsv             HEVC (Intel Quick Sync Video acceleration) (codec hevc)
+ V....D hevc_vaapi           H.265/HEVC (VAAPI) (codec hevc)
+ V....D hevc_vulkan          H.265/HEVC (Vulkan) (codec hevc)
+ VF...D huffyuv              Huffyuv / HuffYUV
+ VF...D jpeg2000             JPEG 2000
+ VF.... libopenjpeg          OpenJPEG JPEG 2000 (codec jpeg2000)
+ VF...D jpegls               JPEG-LS
+ V....D libjxl               libjxl JPEG XL (codec jpegxl)
+ V....D libjxl_anim          libjxl JPEG XL animated (codec jpegxl_anim)
+ V....D libsvtjpegxs         SVT JPEG XS(Scalable Video Technology for JPEG XS) encoder (codec jpegxs)
+ VF...D ljpeg                Lossless JPEG
+ VFS..D magicyuv             MagicYUV video
+ VFS..D mjpeg                MJPEG (Motion JPEG)
+ V..... mjpeg_qsv            MJPEG (Intel Quick Sync Video acceleration) (codec mjpeg)
+ V....D mjpeg_vaapi          MJPEG (VAAPI) (codec mjpeg)
+ V.S..D mpeg1video           MPEG-1 video
+ V.S..D mpeg2video           MPEG-2 video
+ V..... mpeg2_qsv            MPEG-2 video (Intel Quick Sync Video acceleration) (codec mpeg2video)
+ V....D mpeg2_vaapi          MPEG-2 (VAAPI) (codec mpeg2video)
+ V.S..D mpeg4                MPEG-4 part 2
+ V....D libxvid              libxvidcore MPEG-4 part 2 (codec mpeg4)
+ V....D msmpeg4v2            MPEG-4 part 2 Microsoft variant version 2
+ V....D msmpeg4              MPEG-4 part 2 Microsoft variant version 3 (codec msmpeg4v3)
+ V....D msrle                Microsoft RLE
+ V..... msvideo1             Microsoft Video-1
+ V....D pam                  PAM (Portable AnyMap) image
+ V....D pbm                  PBM (Portable BitMap) image
+ V....D pcx                  PC Paintbrush PCX image
+ V..X.D pdv                  PDV (PlayDate Video)
+ V....D pfm                  PFM (Portable FloatMap) image
+ V....D pgm                  PGM (Portable GrayMap) image
+ V....D pgmyuv               PGMYUV (Portable GrayMap YUV) image
+ V....D phm                  PHM (Portable HalfFloatMap) image
+ VF...D png                  PNG (Portable Network Graphics) image
+ V....D ppm                  PPM (Portable PixelMap) image
+ VF...D prores               Apple ProRes
+ VF...D prores_aw            Apple ProRes (codec prores)
+ VFS... prores_ks            Apple ProRes (iCodec Pro) (codec prores)
+ V..... prores_ks_vulkan     Apple ProRes (iCodec Pro) (codec prores)
+ VF...D qoi                  QOI (Quite OK Image format) image
+ V....D qtrle                QuickTime Animation (RLE) video
+ V....D r10k                 AJA Kona 10-bit RGB Codec
+ V....D r210                 Uncompressed RGB 10-bit
+ VF...D rawvideo             raw video
+ V....D roqvideo             id RoQ video (codec roq)
+ V....D rpza                 QuickTime video (RPZA)
+ V....D rv10                 RealVideo 1.0
+ V....D rv20                 RealVideo 2.0
+ V....D sgi                  SGI image
+ V....D smc                  QuickTime Graphics (SMC)
+ V....D snow                 Snow
+ V....D speedhq              NewTek SpeedHQ
+ V....D sunrast              Sun Rasterfile image
+ V....D svq1                 Sorenson Vector Quantizer 1 / Sorenson Video 1 / SVQ1
+ V....D targa                Truevision Targa image
+ V....D libtheora            libtheora Theora (codec theora)
+ VF...D tiff                 TIFF image
+ VF...D utvideo              Ut Video
+ VF...D v210                 Uncompressed 4:2:2 10-bit
+ V.S..D vbn                  Vizrt Binary Image
+ V..... vnull                null video
+ V....D libvpx               libvpx VP8 (codec vp8)
+ V....D vp8_vaapi            VP8 (VAAPI) (codec vp8)
+ V....D libvpx-vp9           libvpx VP9 (codec vp9)
+ V....D vp9_vaapi            VP9 (VAAPI) (codec vp9)
+ V..... vp9_qsv              VP9 video (Intel Quick Sync Video acceleration) (codec vp9)
+ V....D libvvenc             libvvenc H.266 / VVC (codec vvc)
+ VF...D wbmp                 WBMP (Wireless Application Protocol Bitmap) image
+ V....D libwebp_anim         libwebp WebP image (codec webp)
+ V....D libwebp              libwebp WebP image (codec webp)
+ V....D wmv1                 Windows Media Video 7
+ V....D wmv2                 Windows Media Video 8
+ V..... wrapped_avframe      AVFrame to AVPacket passthrough
+ V....D xbm                  XBM (X BitMap) image
+ V....D xface                X-face image
+ V....D xwd                  XWD (X Window Dump) image
+ V....D y41p                 Uncompressed YUV 4:1:1 12-bit
+ V....D yuv4                 Uncompressed packed 4:2:0
+ VF...D zlib                 LCL (LossLess Codec Library) ZLIB
+ V....D zmbv                 Zip Motion Blocks Video
+ A....D aac                  AAC (Advanced Audio Coding)
+ A....D aac_mf               AAC via MediaFoundation (codec aac)
+ A....D ac3                  ATSC A/52A (AC-3)
+ A....D ac3_fixed            ATSC A/52A (AC-3) (codec ac3)
+ A....D ac3_mf               AC3 via MediaFoundation (codec ac3)
+ A....D adpcm_adx            SEGA CRI ADX ADPCM
+ A....D adpcm_argo           ADPCM Argonaut Games
+ A....D g722                 G.722 ADPCM (codec adpcm_g722)
+ A....D g726                 G.726 ADPCM (codec adpcm_g726)
+ A....D g726le               G.726 little endian ADPCM ("right-justified") (codec adpcm_g726le)
+ A....D adpcm_ima_alp        ADPCM IMA High Voltage Software ALP
+ A....D adpcm_ima_amv        ADPCM IMA AMV
+ A....D adpcm_ima_apm        ADPCM IMA Ubisoft APM
+ A....D adpcm_ima_qt         ADPCM IMA QuickTime
+ A....D adpcm_ima_ssi        ADPCM IMA Simon & Schuster Interactive
+ A....D adpcm_ima_wav        ADPCM IMA WAV
+ A....D adpcm_ima_ws         ADPCM IMA Westwood
+ A....D adpcm_ms             ADPCM Microsoft
+ A....D adpcm_swf            ADPCM Shockwave Flash
+ A....D adpcm_yamaha         ADPCM Yamaha
+ A....D alac                 ALAC (Apple Lossless Audio Codec)
+ A....D libopencore_amrnb    OpenCORE AMR-NB (Adaptive Multi-Rate Narrow-Band) (codec amr_nb)
+ A....D libvo_amrwbenc       Android VisualOn AMR-WB (Adaptive Multi-Rate Wide-Band) (codec amr_wb)
+ A..... anull                null audio
+ A....D aptx                 aptX (Audio Processing Technology for Bluetooth)
+ A....D aptx_hd              aptX HD (Audio Processing Technology for Bluetooth)
+ A....D libcodec2            codec2 encoder using libcodec2 (codec codec2)
+ A....D comfortnoise         RFC 3389 comfort noise generator
+ A....D dfpwm                DFPWM1a audio
+ A..... dsd_msbf             DSD (Direct Stream Digital), most significant bit first
+ A..X.D dca                  DCA (DTS Coherent Acoustics) (codec dts)
+ A....D eac3                 ATSC A/52 E-AC-3
+ A....D flac                 FLAC (Free Lossless Audio Codec)
+ A....D g723_1               G.723.1
+ A....D libgsm               libgsm GSM (codec gsm)
+ A....D libgsm_ms            libgsm GSM Microsoft variant (codec gsm_ms)
+ A....D libilbc              iLBC (Internet Low Bitrate Codec) (codec ilbc)
+ A....D liblc3               LC3 (Low Complexity Communication Codec) (codec lc3)
+ A..X.D mlp                  MLP (Meridian Lossless Packing)
+ A....D mp2                  MP2 (MPEG audio layer 2)
+ A....D mp2fixed             MP2 fixed point (MPEG audio layer 2) (codec mp2)
+ A....D libtwolame           libtwolame MP2 (MPEG audio layer 2) (codec mp2)
+ A....D libmp3lame           libmp3lame MP3 (MPEG audio layer 3) (codec mp3)
+ A....D libshine             libshine MP3 (MPEG audio layer 3) (codec mp3)
+ A....D mp3_mf               MP3 via MediaFoundation (codec mp3)
+ A....D nellymoser           Nellymoser Asao
+ A..X.D opus                 Opus
+ A....D libopus              libopus Opus (codec opus)
+ A....D pcm_alaw             PCM A-law / G.711 A-law
+ A....D pcm_bluray           PCM signed 16|20|24-bit big-endian for Blu-ray media
+ A....D pcm_dvd              PCM signed 16|20|24-bit big-endian for DVD-Video media
+ A....D pcm_f32be            PCM 32-bit floating point big-endian
+ A....D pcm_f32le            PCM 32-bit floating point little-endian
+ A....D pcm_f64be            PCM 64-bit floating point big-endian
+ A....D pcm_f64le            PCM 64-bit floating point little-endian
+ A....D pcm_mulaw            PCM mu-law / G.711 mu-law
+ A....D pcm_s16be            PCM signed 16-bit big-endian
+ A....D pcm_s16be_planar     PCM signed 16-bit big-endian planar
+ A....D pcm_s16le            PCM signed 16-bit little-endian
+ A....D pcm_s16le_planar     PCM signed 16-bit little-endian planar
+ A....D pcm_s24be            PCM signed 24-bit big-endian
+ A....D pcm_s24daud          PCM D-Cinema audio signed 24-bit
+ A....D pcm_s24le            PCM signed 24-bit little-endian
+ A....D pcm_s24le_planar     PCM signed 24-bit little-endian planar
+ A....D pcm_s32be            PCM signed 32-bit big-endian
+ A....D pcm_s32le            PCM signed 32-bit little-endian
+ A....D pcm_s32le_planar     PCM signed 32-bit little-endian planar
+ A....D pcm_s64be            PCM signed 64-bit big-endian
+ A....D pcm_s64le            PCM signed 64-bit little-endian
+ A....D pcm_s8               PCM signed 8-bit
+ A....D pcm_s8_planar        PCM signed 8-bit planar
+ A....D pcm_u16be            PCM unsigned 16-bit big-endian
+ A....D pcm_u16le            PCM unsigned 16-bit little-endian
+ A....D pcm_u24be            PCM unsigned 24-bit big-endian
+ A....D pcm_u24le            PCM unsigned 24-bit little-endian
+ A....D pcm_u32be            PCM unsigned 32-bit big-endian
+ A....D pcm_u32le            PCM unsigned 32-bit little-endian
+ A....D pcm_u8               PCM unsigned 8-bit
+ A....D pcm_vidc             PCM Archimedes VIDC
+ A....D real_144             RealAudio 1.0 (14.4K) (codec ra_144)
+ A....D roq_dpcm             id RoQ DPCM
+ A..X.D s302m                SMPTE 302M
+ A....D sbc                  SBC (low-complexity subband codec)
+ A....D libspeex             libspeex Speex (codec speex)
+ A..X.D truehd               TrueHD
+ A....D tta                  TTA (True Audio)
+ A..X.D vorbis               Vorbis
+ A....D libvorbis            libvorbis (codec vorbis)
+ A....D wavpack              WavPack
+ A....D wmav1                Windows Media Audio 1
+ A....D wmav2                Windows Media Audio 2
+ S..... ssa                  ASS (Advanced SubStation Alpha) subtitle (codec ass)
+ S..... ass                  ASS (Advanced SubStation Alpha) subtitle
+ S..... dvbsub               DVB subtitles (codec dvb_subtitle)
+ S..... dvdsub               DVD subtitles (codec dvd_subtitle)
+ S..... mov_text             3GPP Timed Text subtitle
+ S..... srt                  SubRip subtitle (codec subrip)
+ S..... subrip               SubRip subtitle
+ S..... text                 Raw text subtitle
+ S..... ttml                 TTML subtitle
+ S..... webvtt               WebVTT subtitle
+ S..... xsub                 DivX subtitles (XSUB)
+[skip] WebView2 Runtime is already ready.
+[install] Visual Studio C++ Build Tools and Windows SDK (may request administrator approval)
+[download] https://aka.ms/vs/17/release/vs_BuildTools.exe
+Visual Studio Installer exit code: 0
+[redacted: local path or sensitive detail]
+[install] rustup
+Found Rustup: the Rust toolchain installer [Rustlang.Rustup] Version 1.29.3
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://static.rust-lang.org/rustup/archive/1.29.3/x86_64-pc-windows-msvc/rustup-init.exe
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+ready
+[redacted: local path or sensitive detail]
+[redacted: local path or sensitive detail]
+
+Name: onnxruntime
+Version: 1.32.0
+Summary: ONNX Runtime is a runtime accelerator for Machine Learning models
+Home-page: https://onnxruntime.ai
+Author: Microsoft Corporation
+Author-email: onnxruntime@microsoft.com
+License: MIT License
+[redacted: local path or sensitive detail]
+Requires: flatbuffers, numpy, packaging, protobuf
+Required-by:
+python.exe : WARNING: Package(s) not found: onnxruntime-gpu
+[redacted: local path or sensitive detail]
++     $output = @(& $command.Source @Arguments 2>&1)
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: Packag...onnxruntime-gpu:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ready
+[skip] Midminton Python dependencies is already ready.
+[skip] Desktop icons is already ready.
+{
+  "version": "0.1.0",
+  "name": "midminton-desktop",
+  "dependencies": {
+    "@tauri-apps/api": {
+      "version": "2.13.0",
+      "resolved": "https://registry.npmjs.org/@tauri-apps/api/-/api-2.13.0.tgz",
+      "overridden": false
+    },
+    "@tauri-apps/cli": {
+      "version": "2.13.0",
+      "resolved": "https://registry.npmjs.org/@tauri-apps/cli/-/cli-2.13.0.tgz",
+      "overridden": false
+    },
+    "typescript": {
+      "version": "5.9.3",
+      "resolved": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
+      "overridden": false
+    },
+    "vite": {
+      "version": "7.3.8",
+      "resolved": "https://registry.npmjs.org/vite/-/vite-7.3.8.tgz",
+      "overridden": false
+    }
+  }
+}
+[skip] npm dependencies is already ready.
+[download] https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_tiny.onnx
+[redacted: local path or sensitive detail]
+[redacted: local path or sensitive detail]
+[skip] Python 3.11/3.12 x64 is already ready.
+[redacted: local path or sensitive detail]
+Collecting gdown<6,>=5.2
+  Downloading gdown-5.2.2-py3-none-any.whl.metadata (5.8 kB)
+Collecting beautifulsoup4 (from gdown<6,>=5.2)
+  Downloading beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting filelock (from gdown<6,>=5.2)
+  Downloading filelock-4.4.2-py3-none-any.whl.metadata (2.3 kB)
+Collecting requests[socks] (from gdown<6,>=5.2)
+  Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tqdm (from gdown<6,>=5.2)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+     ---------------------------------------- 57.4/57.4 kB 3.1 MB/s eta 0:00:00
+Collecting soupsieve>=1.6.1 (from beautifulsoup4->gdown<6,>=5.2)
+  Downloading soupsieve-4.1.4-py3-none-any.whl.metadata (4.4 kB)
+Collecting typing-extensions>=4.0.0 (from beautifulsoup4->gdown<6,>=5.2)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting charset_normalizer<4,>=2 (from requests[socks]->gdown<6,>=5.2)
+  Downloading charset_normalizer-3.5.3-cp311-cp311-win_amd64.whl.metadata (44 kB)
+     ---------------------------------------- 44.2/44.2 kB ? eta 0:00:00
+Collecting idna<4,>=2.5 (from requests[socks]->gdown<6,>=5.2)
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests[socks]->gdown<6,>=5.2)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests[socks]->gdown<6,>=5.2)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting PySocks!=1.5.7,>=1.5.6 (from requests[socks]->gdown<6,>=5.2)
+  Downloading PySocks-1.7.1-py3-none-any.whl.metadata (13 kB)
+Collecting colorama (from tqdm->gdown<6,>=5.2)
+  Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Downloading gdown-5.2.2-py3-none-any.whl (18 kB)
+Downloading beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+   ---------------------------------------- 109.9/109.9 kB 2.1 MB/s eta 0:00:00
+Downloading filelock-4.4.2-py3-none-any.whl (248 kB)
+   ---------------------------------------- 248.4/248.4 kB 7.7 MB/s eta 0:00:00
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+   ---------------------------------------- 80.2/80.2 kB ? eta 0:00:00
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+   ---------------------------------------- 127.9/127.9 kB 3.7 MB/s eta 0:00:00
+Downloading charset_normalizer-3.5.3-cp311-cp311-win_amd64.whl (212 kB)
+   --------------------------------------- 212.9/212.9 kB 12.7 MB/s eta 0:00:00
+Downloading idna-3.21-py3-none-any.whl (69 kB)
+   ---------------------------------------- 69.8/69.8 kB 3.7 MB/s eta 0:00:00
+Downloading PySocks-1.7.1-py3-none-any.whl (16 kB)
+Downloading soupsieve-4.1.4-py3-none-any.whl (62 kB)
+   ---------------------------------------- 62.1/62.1 kB 3.2 MB/s eta 0:00:00
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+   ---------------------------------------- 135.7/135.7 kB 7.8 MB/s eta 0:00:00
+Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+Installing collected packages: urllib3, typing-extensions, soupsieve, PySocks, idna, filelock, colorama, charset_normalizer, certifi, tqdm, requests, beautifulsoup4, gdown
+Successfully installed PySocks-1.7.1 beautifulsoup4-4.15.0 certifi-2026.11.20 charset_normalizer-3.5.3 colorama-0.4.6 filelock-4.4.2 gdown-5.2.2 idna-3.21 requests-2.34.2 soupsieve-4.1.4 tqdm-4.70.1 typing-extensions-4.16.0 urllib3-2.8.0
+python.exe :
+[redacted: local path or sensitive detail]
++     & $File @Arguments 2>&1 | Out-Host
++     ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[notice] A new release of pip is available: 24.0 -> 26.3.1
+[redacted: local path or sensitive detail]
+pip
+[download] Official TrackNetV3 checkpoint archive
+gdown.exe : Downloading...
+[redacted: local path or sensitive detail]
++     & $File @Arguments 2>&1 | Out-Host
++     ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Downloading...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+From (original): https://drive.google.com/uc?id=1CfzE87a0f6LhBp0kniSl1-89zaLCZ8cA
+From (redirected): https://drive.google.com/uc?id=1CfzE87a0f6LhBp0kniSl1-89zaLCZ8cA&confirm=t&uuid=48432b34-a455-4ce3-a276-02f8396fa001
+[redacted: local path or sensitive detail]
+
+  0%|          | 0.00/132M [00:00<?, ?B/s]
+  1%|          | 1.05M/132M [00:00<00:18, 7.01MB/s]
+  2%|1         | 2.10M/132M [00:00<00:16, 8.00MB/s]
+  2%|2         | 3.15M/132M [00:00<00:15, 8.57MB/s]
+  3%|3         | 4.19M/132M [00:00<00:16, 7.85MB/s]
+  4%|3         | 5.24M/132M [00:00<00:19, 6.37MB/s]
+  5%|4         | 6.29M/132M [00:00<00:19, 6.43MB/s]
+  6%|5         | 7.34M/132M [00:01<00:21, 5.66MB/s]
+  6%|6         | 8.39M/132M [00:01<00:23, 5.30MB/s]
+  7%|7         | 9.44M/132M [00:01<00:23, 5.15MB/s]
+  8%|7         | 10.5M/132M [00:01<00:23, 5.17MB/s]
+  9%|8         | 11.5M/132M [00:01<00:22, 5.39MB/s]
+ 10%|9         | 12.6M/132M [00:02<00:22, 5.34MB/s]
+ 10%|#         | 13.6M/132M [00:02<00:23, 5.09MB/s]
+ 11%|#1        | 14.7M/132M [00:02<00:21, 5.41MB/s]
+ 12%|#1        | 15.7M/132M [00:02<00:20, 5.70MB/s]
+ 13%|#2        | 16.8M/132M [00:02<00:18, 6.12MB/s]
+ 14%|#3        | 17.8M/132M [00:03<00:19, 5.93MB/s]
+ 14%|#4        | 18.9M/132M [00:03<00:17, 6.47MB/s]
+ 15%|#5        | 19.9M/132M [00:03<00:16, 6.98MB/s]
+ 16%|#5        | 21.0M/132M [00:03<00:15, 7.34MB/s]
+ 17%|#6        | 22.0M/132M [00:03<00:14, 7.61MB/s]
+ 18%|#7        | 23.1M/132M [00:03<00:14, 7.65MB/s]
+ 18%|#8        | 24.1M/132M [00:03<00:13, 8.11MB/s]
+ 19%|#9        | 25.2M/132M [00:03<00:12, 8.38MB/s]
+ 20%|##        | 26.7M/132M [00:04<00:11, 9.02MB/s]
+ 21%|##1       | 27.8M/132M [00:04<00:11, 9.21MB/s]
+ 22%|##1       | 28.8M/132M [00:04<00:11, 8.74MB/s]
+ 23%|##2       | 29.9M/132M [00:04<00:11, 8.88MB/s]
+ 23%|##3       | 30.9M/132M [00:04<00:11, 8.93MB/s]
+ 24%|##4       | 32.0M/132M [00:04<00:12, 7.85MB/s]
+ 25%|##5       | 33.0M/132M [00:04<00:12, 7.64MB/s]
+ 26%|##5       | 34.1M/132M [00:05<00:14, 6.67MB/s]
+ 27%|##6       | 35.1M/132M [00:05<00:16, 5.88MB/s]
+ 27%|##7       | 36.2M/132M [00:05<00:15, 6.33MB/s]
+ 28%|##8       | 37.2M/132M [00:05<00:16, 5.71MB/s]
+ 29%|##9       | 38.3M/132M [00:05<00:16, 5.70MB/s]
+ 30%|##9       | 39.3M/132M [00:06<00:16, 5.69MB/s]
+ 31%|###       | 40.4M/132M [00:06<00:16, 5.48MB/s]
+ 31%|###1      | 41.4M/132M [00:06<00:16, 5.51MB/s]
+ 32%|###2      | 42.5M/132M [00:06<00:14, 6.12MB/s]
+ 33%|###3      | 43.5M/132M [00:06<00:15, 5.87MB/s]
+ 34%|###3      | 44.6M/132M [00:06<00:15, 5.47MB/s]
+ 35%|###4      | 45.6M/132M [00:07<00:14, 6.12MB/s]
+ 36%|###5      | 47.2M/132M [00:07<00:11, 7.27MB/s]
+ 37%|###7      | 48.8M/132M [00:07<00:10, 8.29MB/s]
+ 38%|###7      | 49.8M/132M [00:07<00:10, 8.02MB/s]
+ 39%|###9      | 51.4M/132M [00:07<00:09, 8.91MB/s]
+ 40%|####      | 53.0M/132M [00:07<00:08, 9.32MB/s]
+ 41%|####1     | 54.5M/132M [00:07<00:07, 9.70MB/s]
+ 42%|####2     | 55.6M/132M [00:08<00:08, 8.88MB/s]
+ 43%|####3     | 57.1M/132M [00:08<00:07, 9.43MB/s]
+ 44%|####4     | 58.2M/132M [00:08<00:07, 9.39MB/s]
+ 45%|####5     | 59.2M/132M [00:08<00:07, 9.49MB/s]
+ 46%|####5     | 60.3M/132M [00:08<00:07, 9.46MB/s]
+ 47%|####6     | 61.3M/132M [00:08<00:07, 8.99MB/s]
+ 47%|####7     | 62.4M/132M [00:08<00:07, 9.27MB/s]
+ 48%|####8     | 63.4M/132M [00:08<00:07, 9.38MB/s]
+ 49%|####9     | 65.0M/132M [00:09<00:07, 8.79MB/s]
+ 51%|#####     | 66.6M/132M [00:09<00:06, 9.51MB/s]
+ 52%|#####1    | 68.2M/132M [00:09<00:06, 10.1MB/s]
+ 53%|#####2    | 69.2M/132M [00:09<00:06, 10.1MB/s]
+ 53%|#####3    | 70.3M/132M [00:09<00:06, 10.1MB/s]
+ 55%|#####4    | 71.8M/132M [00:09<00:06, 9.28MB/s]
+ 56%|#####5    | 73.4M/132M [00:09<00:05, 9.87MB/s]
+ 57%|#####6    | 74.4M/132M [00:10<00:06, 9.19MB/s]
+ 57%|#####7    | 75.5M/132M [00:10<00:06, 8.60MB/s]
+ 58%|#####8    | 76.5M/132M [00:10<00:07, 7.73MB/s]
+ 59%|#####8    | 77.6M/132M [00:10<00:07, 7.07MB/s]
+ 60%|#####9    | 78.6M/132M [00:10<00:07, 6.92MB/s]
+ 61%|######    | 79.7M/132M [00:10<00:07, 7.32MB/s]
+ 61%|######1   | 80.7M/132M [00:11<00:06, 7.31MB/s]
+ 62%|######2   | 81.8M/132M [00:11<00:06, 7.15MB/s]
+ 63%|######2   | 82.8M/132M [00:11<00:07, 6.67MB/s]
+ 64%|######3   | 83.9M/132M [00:11<00:07, 6.45MB/s]
+ 65%|######4   | 84.9M/132M [00:11<00:07, 6.36MB/s]
+ 65%|######5   | 86.0M/132M [00:11<00:07, 6.44MB/s]
+ 66%|######6   | 87.0M/132M [00:11<00:06, 6.77MB/s]
+ 67%|######6   | 88.1M/132M [00:12<00:07, 5.61MB/s]
+ 68%|######7   | 89.1M/132M [00:12<00:06, 6.46MB/s]
+ 68%|######8   | 90.2M/132M [00:12<00:05, 7.11MB/s]
+ 69%|######9   | 91.2M/132M [00:12<00:05, 7.20MB/s]
+ 70%|#######   | 92.3M/132M [00:12<00:05, 7.52MB/s]
+ 71%|#######   | 93.3M/132M [00:12<00:05, 7.45MB/s]
+ 72%|#######1  | 94.4M/132M [00:13<00:05, 7.03MB/s]
+ 72%|#######2  | 95.4M/132M [00:13<00:05, 6.76MB/s]
+ 73%|#######3  | 96.5M/132M [00:13<00:05, 6.68MB/s]
+ 74%|#######4  | 97.5M/132M [00:13<00:05, 6.17MB/s]
+ 75%|#######4  | 98.6M/132M [00:13<00:05, 6.43MB/s]
+ 76%|#######5  | 99.6M/132M [00:13<00:04, 6.46MB/s]
+ 76%|#######6  | 101M/132M [00:14<00:04, 6.54MB/s]
+ 77%|#######7  | 102M/132M [00:14<00:04, 6.31MB/s]
+ 78%|#######8  | 103M/132M [00:14<00:04, 6.74MB/s]
+ 79%|#######8  | 104M/132M [00:14<00:03, 7.30MB/s]
+ 80%|#######9  | 105M/132M [00:14<00:03, 7.06MB/s]
+ 80%|########  | 106M/132M [00:14<00:03, 6.78MB/s]
+ 81%|########1 | 107M/132M [00:14<00:03, 6.71MB/s]
+ 82%|########2 | 108M/132M [00:15<00:03, 6.71MB/s]
+ 83%|########2 | 109M/132M [00:15<00:03, 6.80MB/s]
+ 84%|########3 | 110M/132M [00:15<00:03, 6.99MB/s]
+ 84%|########4 | 111M/132M [00:15<00:02, 7.01MB/s]
+ 85%|########5 | 112M/132M [00:15<00:02, 6.55MB/s]
+ 86%|########6 | 113M/132M [00:15<00:02, 6.71MB/s]
+ 87%|########6 | 114M/132M [00:16<00:02, 6.66MB/s]
+ 88%|########7 | 115M/132M [00:16<00:02, 6.76MB/s]
+ 88%|########8 | 116M/132M [00:16<00:02, 6.66MB/s]
+ 89%|########9 | 117M/132M [00:16<00:02, 6.73MB/s]
+ 90%|######### | 118M/132M [00:16<00:01, 6.61MB/s]
+ 91%|######### | 120M/132M [00:16<00:01, 6.82MB/s]
+ 92%|#########1| 121M/132M [00:16<00:01, 6.78MB/s]
+ 92%|#########2| 122M/132M [00:17<00:01, 6.66MB/s]
+ 93%|#########3| 123M/132M [00:17<00:01, 6.51MB/s]
+ 94%|#########3| 124M/132M [00:17<00:01, 6.46MB/s]
+ 95%|#########4| 125M/132M [00:17<00:01, 6.31MB/s]
+ 96%|#########5| 126M/132M [00:17<00:00, 6.38MB/s]
+ 96%|#########6| 127M/132M [00:17<00:00, 7.19MB/s]
+ 97%|#########7| 128M/132M [00:18<00:00, 7.69MB/s]
+ 98%|#########7| 129M/132M [00:18<00:00, 7.42MB/s]
+ 99%|#########8| 130M/132M [00:18<00:00, 6.81MB/s]
+100%|#########9| 131M/132M [00:18<00:00, 6.72MB/s]
+100%|##########| 132M/132M [00:18<00:00, 7.07MB/s]
+python.exe : Traceback (most recent call last):
+[redacted: local path or sensitive detail]
++     $output = @(& $command.Source @Arguments 2>&1)
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'torch'
+Looking in indexes: https://download.pytorch.org/whl/cpu
+Collecting torch<3,>=2.6
+  Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp311-cp311-win_amd64.whl.metadata (36 kB)
+[redacted: local path or sensitive detail]
+[redacted: local path or sensitive detail]
+Collecting setuptools>=77.0.3 (from torch<3,>=2.6)
+  Downloading https://download.pytorch.org/whl/setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting sympy>=1.13.3 (from torch<3,>=2.6)
+  Using cached sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch<3,>=2.6)
+  Using cached networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting jinja2 (from torch<3,>=2.6)
+  Downloading https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec>=0.8.5 (from torch<3,>=2.6)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch<3,>=2.6)
+  Using cached mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch<3,>=2.6)
+  Downloading https://download.pytorch.org/whl/markupsafe-3.0.3-cp311-cp311-win_amd64.whl.metadata (2.8 kB)
+Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp311-cp311-win_amd64.whl (126.6 MB)
+   ---------------------------------------- 126.6/126.6 MB 6.5 MB/s eta 0:00:00
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+   ---------------------------------------- 221.7/221.7 kB 1.7 MB/s eta 0:00:00
+Using cached networkx-3.6.1-py3-none-any.whl (2.1 MB)
+Downloading https://download.pytorch.org/whl/setuptools-78.1.0-py3-none-any.whl (1.3 MB)
+   ---------------------------------------- 1.3/1.3 MB 7.2 MB/s eta 0:00:00
+Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Downloading https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl (134 kB)
+   ---------------------------------------- 134.9/134.9 kB 4.0 MB/s eta 0:00:00
+Downloading https://download.pytorch.org/whl/markupsafe-3.0.3-cp311-cp311-win_amd64.whl (15 kB)
+Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Installing collected packages: mpmath, sympy, setuptools, networkx, MarkupSafe, fsspec, jinja2, torch
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 65.5.0
+    Uninstalling setuptools-65.5.0:
+      Successfully uninstalled setuptools-65.5.0
+Successfully installed MarkupSafe-3.0.3 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.6.1 setuptools-78.1.0 sympy-1.14.0 torch-2.15.0+cpu
+python.exe :
+[redacted: local path or sensitive detail]
++     & $File @Arguments 2>&1 | Out-Host
++     ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[notice] A new release of pip is available: 24.0 -> 26.3.1
+[redacted: local path or sensitive detail]
+pip
+python.exe : Traceback (most recent call last):
+[redacted: local path or sensitive detail]
++     $output = @(& $command.Source @Arguments 2>&1)
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'onnx'
+Collecting onnx<2,>=1.17
+  Downloading onnx-1.23.2-cp311-cp311-win_amd64.whl.metadata (8.7 kB)
+Collecting numpy>=1.23.2 (from onnx<2,>=1.17)
+  Using cached numpy-2.4.6-cp311-cp311-win_amd64.whl.metadata (6.6 kB)
+Collecting protobuf>=6.31.1 (from onnx<2,>=1.17)
+  Using cached protobuf-7.37.0-cp310-abi3-win_amd64.whl.metadata (587 bytes)
+[redacted: local path or sensitive detail]
+Collecting ml_dtypes>=0.5.4 (from onnx<2,>=1.17)
+  Downloading ml_dtypes-0.7.0-cp311-cp311-win_amd64.whl.metadata (11 kB)
+Downloading onnx-1.23.2-cp311-cp311-win_amd64.whl (7.9 MB)
+   ---------------------------------------- 7.9/7.9 MB 8.1 MB/s eta 0:00:00
+Downloading ml_dtypes-0.7.0-cp311-cp311-win_amd64.whl (462 kB)
+   ---------------------------------------- 462.9/462.9 kB 9.6 MB/s eta 0:00:00
+Using cached numpy-2.4.6-cp311-cp311-win_amd64.whl (12.6 MB)
+Using cached protobuf-7.37.0-cp310-abi3-win_amd64.whl (473 kB)
+Installing collected packages: protobuf, numpy, ml_dtypes, onnx
+Successfully installed ml_dtypes-0.7.0 numpy-2.4.6 onnx-1.23.2 protobuf-7.37.0
+python.exe :
+[redacted: local path or sensitive detail]
++     & $File @Arguments 2>&1 | Out-Host
++     ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[notice] A new release of pip is available: 24.0 -> 26.3.1
+[redacted: local path or sensitive detail]
+pip
+[download] https://raw.githubusercontent.com/qaz812345/TrackNetV3/6eda442ada1740573f200f836d93edc9a541ee86/model.py
+[download] https://raw.githubusercontent.com/qaz812345/TrackNetV3/6eda442ada1740573f200f836d93edc9a541ee86/LICENSE
+[redacted: local path or sensitive detail]
+legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn
+more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow:
+https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+[redacted: local path or sensitive detail]
++     & $File @Arguments 2>&1 | Out-Host
++     ~~~~~~~~~~~~~~~~~~~~~~~
+[redacted: local path or sensitive detail]
+    + FullyQualifiedErrorId : NativeCommandError
+
+  torch.onnx.export(model, torch.zeros(1, channels, 288, 512), str(output),
+[redacted: local path or sensitive detail]
+Setup complete. Use .\setup.ps1 -Launch to start Midminton.
+**********************
+Windows PowerShell transcript end
+End time: 20261210175155
+**********************

@@ -61,3 +61,11 @@
 **Understanding:** Use the published main branch, support the CPU setup and existing compatible environments or model manifests, and preserve existing project selections. The real setup transcript will be produced on the other PC. Keep the full transcript in its temporary directory and provide a separate, reviewable redacted file for Git.
 
 **Changes made:** Added setup.ps1 for prerequisite detection, conditional installation, YOLOX-tiny registration, TrackNetV3 download and ONNX conversion, model default registration, optional desktop launch and redacted transcript output at setup-logs/target-pc.txt. Updated python/midminton/worker.py to load local model defaults for new projects and fill unset selections in the project view. Ignored the conversion environment in .gitignore. Updated README.md and the dated requirements.md with setup, reuse, model sources, manual download fallback, launch and log commit instructions. Reviewed source changes and Git diff whitespace. No setup, dependencies, model downloads, conversion, build, tests or inference ran on this PC, and no target-PC log was generated here.
+
+## 2026-12-10 17:05 IST (UTC+05:30)
+
+**User request:** Pull the newly published phase1 branch and push the existing setup changes to it.
+
+**Understanding:** Use Riz's exact phase1 branch as the tracking and publication target. The setup commit was already available locally and could be added without rewriting branch history.
+
+**Changes made:** Fetched and pulled origin/phase1, checked out its local tracking branch and fast-forwarded it to setup commit 7b96fd7. Updated README.md and the dated requirements.md to use phase1 for clone, pull and setup-log publication. Reviewed the documentation diff and retained the target-PC boundary for any setup run or tests.

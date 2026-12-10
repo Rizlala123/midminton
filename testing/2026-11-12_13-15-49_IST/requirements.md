@@ -4,10 +4,12 @@ Date: 12 November 2026. Execute these steps **only on the testing PC**. No setup
 
 ## One-script setup
 
-Pull the latest changes on the testing PC, then run the script from the checkout root. Windows App Installer (WinGet) is needed only if a WinGet-managed prerequisite is missing. Windows may ask for administrator approval to install system tools. If an installer requires restarting Windows, restart and run the same command again.
+Switch to the phase1 branch and pull it on the testing PC, then run the script from the checkout root. Windows App Installer (WinGet) is needed only if a WinGet-managed prerequisite is missing. Windows may ask for administrator approval to install system tools. If an installer requires restarting Windows, restart and run the same command again.
 
 ```powershell
-git pull --ff-only
+git fetch origin
+git switch phase1
+git pull --ff-only origin phase1
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 ```
 
@@ -38,7 +40,7 @@ Review the redacted copy before publishing it. After review, commit that file on
 ```powershell
 git add -- setup-logs/target-pc.txt
 git commit -m "docs: record redacted target-PC setup output" -- setup-logs/target-pc.txt
-git push
+git push origin phase1
 ```
 
 ## Manual setup reference

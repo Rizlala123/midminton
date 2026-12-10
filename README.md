@@ -58,7 +58,7 @@ No dependency resolution was performed here, so `package-lock.json` and `Cargo.l
 Source: [Rizlala123/midminton](https://github.com/Rizlala123/midminton). On the testing PC:
 
 ```powershell
-git clone https://github.com/Rizlala123/midminton.git
+git clone --branch codex/phase-1-desktop https://github.com/Rizlala123/midminton.git
 cd midminton
 ```
 

@@ -4,9 +4,11 @@ Date: 12 November 2026. Execute these steps **only on the testing PC**. No setup
 
 ## One-script setup
 
-Pull the latest changes on the testing PC, then run the script from the checkout root. Windows App Installer (WinGet) is needed only if a WinGet-managed prerequisite is missing. Windows may ask for administrator approval to install system tools. If an installer requires restarting Windows, restart and run the same command again.
+Switch to the Phase 1 branch and pull it on the testing PC, then run the script from the checkout root. Windows App Installer (WinGet) is needed only if a WinGet-managed prerequisite is missing. Windows may ask for administrator approval to install system tools. If an installer requires restarting Windows, restart and run the same command again.
 
 ```powershell
+git fetch origin
+git switch codex/phase-1-desktop
 git pull --ff-only
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
 ```

@@ -351,7 +351,7 @@ $logDir = Join-Path $root 'setup-logs'
 $cleanLog = Join-Path $logDir 'target-pc.txt'
 Push-Location -LiteralPath $root
 try {
-    Start-Transcript -LiteralPath $rawLog -UseMinimalHeader | Out-Null
+    Start-Transcript -LiteralPath $rawLog | Out-Null
     try {
         foreach ($name in 'PersonManifest', 'ShuttleManifest', 'TrackNetArchive') {
             $value = Get-Variable -Name $name -ValueOnly

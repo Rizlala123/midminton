@@ -69,3 +69,11 @@
 **Understanding:** Use Riz's exact phase1 branch as the tracking and publication target. The setup commit was already available locally and could be added without rewriting branch history.
 
 **Changes made:** Fetched and pulled origin/phase1, checked out its local tracking branch and fast-forwarded it to setup commit 7b96fd7. Updated README.md and the dated requirements.md to use phase1 for clone, pull and setup-log publication. Reviewed the documentation diff and retained the target-PC boundary for any setup run or tests.
+
+## 2026-12-10 17:20 IST (UTC+05:30)
+
+**User request:** Fix the `UseMinimalHeader` setup error in the local Midminton repository and push the change to `phase1`.
+
+**Understanding:** The other PC runs Windows PowerShell 5.1, whose `Start-Transcript` command rejects `-UseMinimalHeader`. Keep setup execution on the other PC.
+
+**Changes made:** Removed `-UseMinimalHeader` from the `Start-Transcript` call at `setup.ps1` line 354. The transcript now uses the default header and the existing redaction step. Windows PowerShell 5.1 parsed the script and accepted the remaining transcript parameter in a static check. Setup was not executed on this PC.

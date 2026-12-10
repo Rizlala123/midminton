@@ -2,6 +2,47 @@
 
 Date: 12 November 2026. Execute these steps **only on the testing PC**. No setup or testing was performed on the authoring PC. Paths below are examples; open PowerShell in your copied project's root, including when its path contains spaces.
 
+## One-script setup
+
+Pull the latest changes on the testing PC, then run the script from the checkout root. Windows App Installer (WinGet) is needed only if a WinGet-managed prerequisite is missing. Windows may ask for administrator approval to install system tools. If an installer requires restarting Windows, restart and run the same command again.
+
+```powershell
+git pull --ff-only
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
+```
+
+Add -Launch to open the app at the end. The execution policy argument applies to this PowerShell process. Automatic setup uses CPU ONNX Runtime for a new environment and reuses an existing GPU environment that already has its GPU runtime installed. CUDA drivers and libraries remain optional. Rust project dependencies resolve during the first launch or build.
+
+A rerun checks for an existing Python environment, compatible installed packages, npm dependencies, generated icons, the Windows toolchain, model files and their manifests. It skips completed steps and reuses its previous model choices. It can reuse the official YOLOX ONNX file, TrackNet checkpoint or ZIP already under models/local. If CUDA was set up in a different virtual environment, keep using the manual GPU instructions below.
+
+| Model | Official download | What it does |
+|---|---|---|
+| YOLOX-tiny, 416×416 | [YOLOX ONNX release asset](https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_tiny.onnx) | Finds people in video frames so Midminton can suggest and track the roster. |
+| TrackNetV3 | [Official checkpoint archive](https://github.com/qaz812345/TrackNetV3#inference) | Uses consecutive frames to locate the shuttle. Setup extracts TrackNet_best.pt and converts it to ONNX locally. |
+
+If Google Drive limits the automated download, download the ZIP linked by the official TrackNetV3 instructions and pass its path. If you already prepared compatible models in another folder, pass their generated JSON manifests instead.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -TrackNetArchive 'D:\Downloads\TrackNetV3_ckpts.zip'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -PersonManifest 'D:\Models\yolox_tiny.json' -ShuttleManifest 'D:\Models\tracknet.json' -Launch
+```
+
+Setup saves model defaults under models/local. New projects pick them up automatically in the development desktop app. On an existing project, fields without a model selection pick up the defaults. Save match setup to keep those selections with the project. Explicit per-project selections take precedence. After the shuttle model is selected, prepare the video proxy with the app's **Prepare video** button before running **Analyse locally**. For an installed build, use the manual model selection buttons.
+
+### Redacted setup log
+
+Setup captures PowerShell output and native command output in a temporary local transcript, then writes the latest run's redacted output to setup-logs/target-pc.txt, including failures. Lines containing absolute paths or recognizable credential markers are replaced with a redaction marker. The full transcript remains in your temporary directory. Visual Studio's installer window is separate from the terminal transcript. When using -Launch, close the app before looking for the finished transcript.
+
+Review the redacted copy before publishing it. After review, commit that file on the testing PC. Each run updates the same file, so commit the run you want to keep before another invocation.
+
+```powershell
+git add -- setup-logs/target-pc.txt
+git commit -m "docs: record redacted target-PC setup output" -- setup-logs/target-pc.txt
+git push
+```
+
+## Manual setup reference
+
 ## Required software and hardware
 
 - Windows 10/11 x64, current stable Rust MSVC toolchain, Microsoft C++ Build Tools with Desktop development with C++, and WebView2. Follow [Tauri Windows prerequisites](https://v2.tauri.app/start/prerequisites/#windows). C++ tools are build prerequisites, not inference libraries.

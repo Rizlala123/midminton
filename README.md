@@ -15,6 +15,16 @@ Local Windows desktop application for reviewing recorded badminton matches. Phas
 
 The first vision implementation requires a static, whole-court camera view. It does not robustly classify every floor/out/net fault, guarantee identity through indistinguishable crossings, or provide trained rally-end/winner accuracy. Long player gaps need a timed manual re-anchor and reanalysis. Shot classification, names and detailed match analytics remain Phase 2.
 
+## Setup on the testing PC
+
+From the cloned repository, run the PowerShell setup script. It checks for usable Windows tools, Python and npm dependencies, icons, and model files before installing or downloading anything. Add -Launch to open Midminton after setup.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Launch
+```
+
+Setup prepares YOLOX-tiny for player detection and TrackNetV3 for shuttle tracking. Both appear as defaults in the match setup. For existing manifests, Google Drive download recovery, and committing the redacted setup log, see the [target-PC setup guide](testing/2026-11-12_13-15-49_IST/requirements.md#one-script-setup).
+
 ## Read next
 
 - [Architecture, functionality and actual limitations](documentation/05_desktop_architecture.md)

@@ -3,6 +3,7 @@ node_modules/
 dist/
 target/
 .venv/
+.venv-convert/
 __pycache__/
 *.py[cod]
 .pytest_cache/

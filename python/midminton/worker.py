@@ -12,8 +12,22 @@ def emit(kind, **payload):
     print(json.dumps({"type": kind, **payload}, allow_nan=False), flush=True)
 
 
+def model_defaults():
+    """Read this checkout's setup defaults, if installed on this PC."""
+    settings = Path(__file__).resolve().parents[2] / "models" / "local" / "defaults.json"
+    try:
+        defaults = json.loads(settings.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(defaults, dict):
+        return {}
+    return {key: value for key in ("people", "shuttle")
+            if isinstance(value := defaults.get(key), str) and Path(value).is_file()}
+
+
 def view(project):
     doc = project.read()
+    doc["models"] = {**model_defaults(), **doc.get("models", {})}
     from .render import assets
     scoreboards = assets(doc, project.path)
     run = doc.get("analysis", {}).get("run")
@@ -35,7 +49,7 @@ def handle(request):
     if action == "create":
         from .media import probe
         media = probe(request["video"])
-        project.create(dict(id=uuid.uuid4().hex, media=media, discipline="auto", anchors=[], calibration=[], models={},
+        project.create(dict(id=uuid.uuid4().hex, media=media, discipline="auto", anchors=[], calibration=[], models=model_defaults(),
             rules=dict(target=21, margin=2, cap=30, initial=[0, 0], server="A", initial_server="P1", initial_receiver="P3"),
             analysis_options={"gpu": False}, events=[], checkpoints=[]))
     elif action == "edit":
